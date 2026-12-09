@@ -386,11 +386,20 @@ export function PlayersPanel({
                                 <span
                                   className={cn(
                                     "block h-6 w-6 rounded-full border-2",
-                                    mine?.id === g.id
-                                      ? "border-cream"
-                                      : "border-transparent opacity-35",
+                                    mine?.id === g.id &&
+                                      "outline outline-2 outline-offset-2 outline-cream",
                                   )}
-                                  style={{ background: KIT[g.kit].fill }}
+                                  style={
+                                    mine?.id === g.id
+                                      ? {
+                                          background: KIT[g.kit].fill,
+                                          borderColor: g.kit === "k" ? "#f6f3fa" : KIT[g.kit].fill,
+                                        }
+                                      : {
+                                          background: "transparent",
+                                          borderColor: g.kit === "k" ? "#8982a0" : KIT[g.kit].fill,
+                                        }
+                                  }
                                 />
                               </button>
                             ))}
