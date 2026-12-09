@@ -31,6 +31,9 @@ import { Route as UploadProcessingRouteImport } from './routes/upload_.processin
 import { Route as AuthenticatedSettingsAccountRouteImport } from './routes/_authenticated/settings.account'
 import { Route as AuthenticatedSettingsClubRouteImport } from './routes/_authenticated/settings.club'
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
+import { Route as AuthenticatedTrainingPrintSessionIdRouteImport } from './routes/_authenticated/training-print.$sessionId'
+import { Route as AuthenticatedTrainingIndexRouteImport } from './routes/_authenticated/training.index'
+import { Route as AuthenticatedTrainingSessionIdRouteImport } from './routes/_authenticated/training.$sessionId'
 import { Route as AuthenticatedMatchMatchIdInsightsRouteImport } from './routes/_authenticated/match.$matchId.insights'
 import { Route as AuthenticatedMatchMatchIdLineupRouteImport } from './routes/_authenticated/match.$matchId.lineup'
 import { Route as AuthenticatedMatchMatchIdMatchRouteImport } from './routes/_authenticated/match.$matchId.match'
@@ -153,6 +156,24 @@ const AuthenticatedSettingsProfileRoute =
     path: '/settings/profile',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTrainingPrintSessionIdRoute =
+  AuthenticatedTrainingPrintSessionIdRouteImport.update({
+    id: '/training-print/$sessionId',
+    path: '/training-print/$sessionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTrainingIndexRoute =
+  AuthenticatedTrainingIndexRouteImport.update({
+    id: '/training/',
+    path: '/training/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTrainingSessionIdRoute =
+  AuthenticatedTrainingSessionIdRouteImport.update({
+    id: '/training/$sessionId',
+    path: '/training/$sessionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMatchMatchIdInsightsRoute =
   AuthenticatedMatchMatchIdInsightsRouteImport.update({
     id: '/match/$matchId/insights',
@@ -230,6 +251,9 @@ export interface FileRoutesByFullPath {
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/club': typeof AuthenticatedSettingsClubRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
+  '/training-print/$sessionId': typeof AuthenticatedTrainingPrintSessionIdRoute
+  '/training/$sessionId': typeof AuthenticatedTrainingSessionIdRoute
+  '/training/': typeof AuthenticatedTrainingIndexRoute
   '/match/$matchId/insights': typeof AuthenticatedMatchMatchIdInsightsRoute
   '/match/$matchId/lineup': typeof AuthenticatedMatchMatchIdLineupRoute
   '/match/$matchId/match': typeof AuthenticatedMatchMatchIdMatchRoute
@@ -262,6 +286,9 @@ export interface FileRoutesByTo {
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/club': typeof AuthenticatedSettingsClubRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
+  '/training-print/$sessionId': typeof AuthenticatedTrainingPrintSessionIdRoute
+  '/training/$sessionId': typeof AuthenticatedTrainingSessionIdRoute
+  '/training': typeof AuthenticatedTrainingIndexRoute
   '/match/$matchId/insights': typeof AuthenticatedMatchMatchIdInsightsRoute
   '/match/$matchId/lineup': typeof AuthenticatedMatchMatchIdLineupRoute
   '/match/$matchId/match': typeof AuthenticatedMatchMatchIdMatchRoute
@@ -296,6 +323,9 @@ export interface FileRoutesById {
   '/_authenticated/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/_authenticated/settings/club': typeof AuthenticatedSettingsClubRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
+  '/_authenticated/training-print/$sessionId': typeof AuthenticatedTrainingPrintSessionIdRoute
+  '/_authenticated/training/$sessionId': typeof AuthenticatedTrainingSessionIdRoute
+  '/_authenticated/training/': typeof AuthenticatedTrainingIndexRoute
   '/_authenticated/match/$matchId/insights': typeof AuthenticatedMatchMatchIdInsightsRoute
   '/_authenticated/match/$matchId/lineup': typeof AuthenticatedMatchMatchIdLineupRoute
   '/_authenticated/match/$matchId/match': typeof AuthenticatedMatchMatchIdMatchRoute
@@ -330,6 +360,9 @@ export interface FileRouteTypes {
     | '/settings/account'
     | '/settings/club'
     | '/settings/profile'
+    | '/training-print/$sessionId'
+    | '/training/$sessionId'
+    | '/training/'
     | '/match/$matchId/insights'
     | '/match/$matchId/lineup'
     | '/match/$matchId/match'
@@ -362,6 +395,9 @@ export interface FileRouteTypes {
     | '/settings/account'
     | '/settings/club'
     | '/settings/profile'
+    | '/training-print/$sessionId'
+    | '/training/$sessionId'
+    | '/training'
     | '/match/$matchId/insights'
     | '/match/$matchId/lineup'
     | '/match/$matchId/match'
@@ -395,6 +431,9 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/account'
     | '/_authenticated/settings/club'
     | '/_authenticated/settings/profile'
+    | '/_authenticated/training-print/$sessionId'
+    | '/_authenticated/training/$sessionId'
+    | '/_authenticated/training/'
     | '/_authenticated/match/$matchId/insights'
     | '/_authenticated/match/$matchId/lineup'
     | '/_authenticated/match/$matchId/match'
@@ -577,6 +616,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/training-print/$sessionId': {
+      id: '/_authenticated/training-print/$sessionId'
+      path: '/training-print/$sessionId'
+      fullPath: '/training-print/$sessionId'
+      preLoaderRoute: typeof AuthenticatedTrainingPrintSessionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/training/': {
+      id: '/_authenticated/training/'
+      path: '/training'
+      fullPath: '/training/'
+      preLoaderRoute: typeof AuthenticatedTrainingIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/training/$sessionId': {
+      id: '/_authenticated/training/$sessionId'
+      path: '/training/$sessionId'
+      fullPath: '/training/$sessionId'
+      preLoaderRoute: typeof AuthenticatedTrainingSessionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/match/$matchId/insights': {
       id: '/_authenticated/match/$matchId/insights'
       path: '/match/$matchId/insights'
@@ -654,6 +714,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsAccountRoute: typeof AuthenticatedSettingsAccountRoute
   AuthenticatedSettingsClubRoute: typeof AuthenticatedSettingsClubRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
+  AuthenticatedTrainingPrintSessionIdRoute: typeof AuthenticatedTrainingPrintSessionIdRoute
+  AuthenticatedTrainingSessionIdRoute: typeof AuthenticatedTrainingSessionIdRoute
+  AuthenticatedTrainingIndexRoute: typeof AuthenticatedTrainingIndexRoute
   AuthenticatedMatchMatchIdInsightsRoute: typeof AuthenticatedMatchMatchIdInsightsRoute
   AuthenticatedMatchMatchIdLineupRoute: typeof AuthenticatedMatchMatchIdLineupRoute
   AuthenticatedMatchMatchIdMatchRoute: typeof AuthenticatedMatchMatchIdMatchRoute
@@ -676,6 +739,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsAccountRoute: AuthenticatedSettingsAccountRoute,
   AuthenticatedSettingsClubRoute: AuthenticatedSettingsClubRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
+  AuthenticatedTrainingPrintSessionIdRoute:
+    AuthenticatedTrainingPrintSessionIdRoute,
+  AuthenticatedTrainingSessionIdRoute: AuthenticatedTrainingSessionIdRoute,
+  AuthenticatedTrainingIndexRoute: AuthenticatedTrainingIndexRoute,
   AuthenticatedMatchMatchIdInsightsRoute:
     AuthenticatedMatchMatchIdInsightsRoute,
   AuthenticatedMatchMatchIdLineupRoute: AuthenticatedMatchMatchIdLineupRoute,
