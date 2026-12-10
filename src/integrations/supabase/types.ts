@@ -26,6 +26,7 @@ export type Database = {
           regain_within_5s: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           block_ceiling_min?: number
           club_name?: string
@@ -63,6 +64,7 @@ export type Database = {
           updated_at: string
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -100,6 +102,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           club_name?: string
@@ -118,156 +121,6 @@ export type Database = {
           id?: string
           onboarded?: boolean
           role?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      finding_uses: {
-        Row: {
-          created_at: string
-          finding_id: string
-          headline: string | null
-          id: string
-          kind: string
-          match_id: string
-          owner_id: string
-        }
-        Insert: {
-          created_at?: string
-          finding_id: string
-          headline?: string | null
-          id?: string
-          kind: string
-          match_id: string
-          owner_id: string
-        }
-        Update: {
-          created_at?: string
-          finding_id?: string
-          headline?: string | null
-          id?: string
-          kind?: string
-          match_id?: string
-          owner_id?: string
-        }
-        Relationships: []
-      }
-      match_corrections: {
-        Row: {
-          created_at: string
-          field: string
-          id: string
-          match_id: string
-          note: string | null
-          owner_id: string
-          value: Json
-        }
-        Insert: {
-          created_at?: string
-          field: string
-          id?: string
-          match_id: string
-          note?: string | null
-          owner_id: string
-          value: Json
-        }
-        Update: {
-          created_at?: string
-          field?: string
-          id?: string
-          match_id?: string
-          note?: string | null
-          owner_id?: string
-          value?: Json
-        }
-        Relationships: []
-      }
-      match_lineups: {
-        Row: {
-          created_at: string
-          id: string
-          match_id: string
-          minute_off: number | null
-          minute_on: number
-          note: string | null
-          owner_id: string
-          player_id: string
-          shirt: number | null
-          started: boolean
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          match_id: string
-          minute_off?: number | null
-          minute_on?: number
-          note?: string | null
-          owner_id: string
-          player_id: string
-          shirt?: number | null
-          started?: boolean
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          match_id?: string
-          minute_off?: number | null
-          minute_on?: number
-          note?: string | null
-          owner_id?: string
-          player_id?: string
-          shirt?: number | null
-          started?: boolean
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      players: {
-        Row: {
-          active: boolean
-          birth_year: number | null
-          consent_at: string | null
-          consent_note: string | null
-          consent_status: string
-          created_at: string
-          full_name: string
-          id: string
-          owner_id: string
-          position: string
-          shirt: number | null
-          team_id: string | null
-          updated_at: string
-        }
-        Insert: {
-          active?: boolean
-          birth_year?: number | null
-          consent_at?: string | null
-          consent_note?: string | null
-          consent_status?: string
-          created_at?: string
-          full_name: string
-          id?: string
-          owner_id: string
-          position?: string
-          shirt?: number | null
-          team_id?: string | null
-          updated_at?: string
-        }
-        Update: {
-          active?: boolean
-          birth_year?: number | null
-          consent_at?: string | null
-          consent_note?: string | null
-          consent_status?: string
-          created_at?: string
-          full_name?: string
-          id?: string
-          owner_id?: string
-          position?: string
-          shirt?: number | null
-          team_id?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -283,6 +136,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           age_group?: string
           color_a?: string
