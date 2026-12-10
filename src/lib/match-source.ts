@@ -151,9 +151,14 @@ export function inVideo(
  */
 const REQUEST_TIMEOUT_MS = 15000;
 
-/** A signal that gives up, with a fallback for browsers lacking AbortSignal.timeout. */
+/**
+ * A signal that gives up after `ms`.
+ *
+ * AbortController rather than AbortSignal.timeout: the latter is only typed in
+ * recent DOM libs, and this project pins lib to ES2022 + DOM, so reaching for
+ * it risks a build failure for no behavioural gain.
+ */
 function deadline(ms = REQUEST_TIMEOUT_MS): AbortSignal {
-  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
   const controller = new AbortController();
   setTimeout(() => controller.abort(), ms);
   return controller.signal;
