@@ -109,6 +109,7 @@ export function AppHeader({
           )}
 
           <div className="ml-auto flex shrink-0 items-center gap-1">
+            <TrainingLink />
             <ThemeToggle />
             <AccountMenu />
           </div>
@@ -139,6 +140,25 @@ export function AppHeader({
         )}
       </div>
     </header>
+  );
+}
+
+/** Training sits beside the account controls on every screen: it is the coach's other weekly job. */
+function TrainingLink() {
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  const on = path.startsWith("/training");
+  return (
+    <Link
+      to="/training"
+      aria-current={on ? "page" : undefined}
+      className={cn(
+        "tap label-sm flex items-center gap-1.5 px-2 transition-colors",
+        on ? "text-text-bright" : "text-text-dim hover:text-text",
+      )}
+    >
+      <CalendarCheck size={17} aria-hidden="true" />
+      <span className="hidden sm:inline">Training</span>
+    </Link>
   );
 }
 

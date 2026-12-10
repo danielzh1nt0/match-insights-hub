@@ -112,10 +112,23 @@ export function AccountMenu() {
           <button type="button" role="menuitem" onClick={() => go("/upload")} className={itemClass}>
             Upload a match
           </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => go("/training")}
+            className={itemClass}
+          >
+            Training
+          </button>
           <button type="button" role="menuitem" onClick={() => go("/squad")} className={itemClass}>
             Squad
           </button>
-          <button type="button" role="menuitem" onClick={() => go("/acted-on")} className={itemClass}>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => go("/acted-on")}
+            className={itemClass}
+          >
             Acted on
           </button>
 
