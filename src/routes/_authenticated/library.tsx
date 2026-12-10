@@ -122,6 +122,20 @@ function LibraryPage() {
     <div className="min-h-screen bg-bg">
       <AppHeader atLibrary />
       <Screen className="pb-16 pt-6">
+        <nav className="mb-6 flex border-b border-wire" aria-label="Sections">
+          <span
+            aria-current="page"
+            className="label-sm -mb-px flex h-11 items-center border-b-2 border-accent px-4 text-text-bright"
+          >
+            Matches
+          </span>
+          <a
+            href="/training-builder.html"
+            className="label-sm -mb-px flex h-11 items-center border-b-2 border-transparent px-4 text-text-faint transition-colors hover:text-text"
+          >
+            Sessions
+          </a>
+        </nav>
         <p className="label-sm flex flex-wrap items-center gap-x-2 text-text-faint">
           {clubName && (
             <>
@@ -425,7 +439,9 @@ function MatchCard({ match }: { match: LibraryMatch }) {
         {DEMO_MATCH_TITLES[match.id] && (
           <p className="mt-3 flex items-center justify-between gap-2 text-[13px] font-semibold text-text-bright">
             <span className="truncate">{DEMO_MATCH_TITLES[match.id]}</span>
-            <span className="label-xs shrink-0 border border-wire px-1.5 py-0.5 text-text-faint">Beta</span>
+            <span className="label-xs shrink-0 border border-wire px-1.5 py-0.5 text-text-faint">
+              Beta
+            </span>
           </p>
         )}
 

@@ -148,8 +148,8 @@ function TrainingLink() {
   const path = useRouterState({ select: (st) => st.location.pathname });
   const on = path.startsWith("/training");
   return (
-    <Link
-      to="/training"
+    <a
+      href="/training-builder.html"
       aria-current={on ? "page" : undefined}
       className={cn(
         "tap label-sm flex items-center gap-1.5 px-2 transition-colors",
@@ -158,7 +158,7 @@ function TrainingLink() {
     >
       <CalendarCheck size={17} aria-hidden="true" />
       <span className="hidden sm:inline">Training</span>
-    </Link>
+    </a>
   );
 }
 

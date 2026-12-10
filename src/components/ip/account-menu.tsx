@@ -115,7 +115,10 @@ export function AccountMenu() {
           <button
             type="button"
             role="menuitem"
-            onClick={() => go("/training")}
+            onClick={() => {
+              setOpen(false);
+              window.location.assign("/training-builder.html");
+            }}
             className={itemClass}
           >
             Training
