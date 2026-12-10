@@ -67,7 +67,7 @@ export async function saveReview(input: {
       note: input.note ?? null,
       reviewed_by: userId,
     },
-    { onConflict: "match_id,event_id" },
+    { onConflict: "match_id,event_id,reviewed_by" },
   );
   if (error) throw error;
 }
@@ -90,7 +90,7 @@ export async function saveReviews(
       note: null,
       reviewed_by: userId,
     })),
-    { onConflict: "match_id,event_id" },
+    { onConflict: "match_id,event_id,reviewed_by" },
   );
   if (error) throw error;
 }
