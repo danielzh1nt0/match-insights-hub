@@ -139,10 +139,34 @@ export function inVideo(
   return true;
 }
 
+/**
+ * How long a request may hang before the screen is allowed to say so.
+ *
+ * Nothing here had a deadline, and a stalled connection is not a failed one:
+ * React Query keeps a query `pending` until its promise settles, so the
+ * library sat on its loading bar forever and never reached the error branch it
+ * already has. The bar is a CSS animation, so it keeps sliding even while the
+ * tab is wedged -- "still loading" was the one thing the screen could not stop
+ * saying. A deadline turns that back into a sentence the coach can act on.
+ */
+const REQUEST_TIMEOUT_MS = 15000;
+
+/** A signal that gives up, with a fallback for browsers lacking AbortSignal.timeout. */
+function deadline(ms = REQUEST_TIMEOUT_MS): AbortSignal {
+  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), ms);
+  return controller.signal;
+}
+
 export async function fetchMatches(): Promise<MatchListItem[]> {
   const [{ data: rows, error }, { data: labels, error: labelError }] = await Promise.all([
-    matchesDb.from("matches").select("*").order("created_at", { ascending: false }),
-    matchesDb.from("match_labels").select("*"),
+    matchesDb
+      .from("matches")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .abortSignal(deadline()),
+    matchesDb.from("match_labels").select("*").abortSignal(deadline()),
   ]);
   if (error) throw error;
   if (labelError) throw labelError;
@@ -221,6 +245,7 @@ function loadJson<T>(path: string, version?: string | null): Promise<T> {
     .then((url) =>
       fetch(
         version ? `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version)}` : url,
+        { signal: deadline() },
       ),
     )
     .then((res) => {
