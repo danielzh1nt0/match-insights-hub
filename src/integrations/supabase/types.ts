@@ -91,6 +91,176 @@ export type Database = {
         }
         Relationships: []
       }
+      finding_uses: {
+        Row: {
+          created_at: string
+          finding_id: string
+          headline: string | null
+          id: string
+          kind: string
+          match_id: string
+          owner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          finding_id: string
+          headline?: string | null
+          id?: string
+          kind: string
+          match_id: string
+          owner_id: string
+        }
+        Update: {
+          created_at?: string
+          finding_id?: string
+          headline?: string | null
+          id?: string
+          kind?: string
+          match_id?: string
+          owner_id?: string
+        }
+        Relationships: []
+      }
+      match_corrections: {
+        Row: {
+          created_at: string
+          field: string
+          id: string
+          match_id: string
+          note: string | null
+          owner_id: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          field: string
+          id?: string
+          match_id: string
+          note?: string | null
+          owner_id: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          field?: string
+          id?: string
+          match_id?: string
+          note?: string | null
+          owner_id?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      match_lineups: {
+        Row: {
+          created_at: string
+          id: string
+          match_id: string
+          minute_off: number | null
+          minute_on: number
+          note: string | null
+          owner_id: string
+          player_id: string
+          shirt: number | null
+          started: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          match_id: string
+          minute_off?: number | null
+          minute_on?: number
+          note?: string | null
+          owner_id: string
+          player_id: string
+          shirt?: number | null
+          started?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          match_id?: string
+          minute_off?: number | null
+          minute_on?: number
+          note?: string | null
+          owner_id?: string
+          player_id?: string
+          shirt?: number | null
+          started?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "match_lineups_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      players: {
+        Row: {
+          active: boolean
+          birth_year: number | null
+          consent_at: string | null
+          consent_note: string | null
+          consent_status: string
+          created_at: string
+          full_name: string
+          id: string
+          owner_id: string
+          position: string
+          shirt: number | null
+          team_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          birth_year?: number | null
+          consent_at?: string | null
+          consent_note?: string | null
+          consent_status?: string
+          created_at?: string
+          full_name: string
+          id?: string
+          owner_id: string
+          position?: string
+          shirt?: number | null
+          team_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          birth_year?: number | null
+          consent_at?: string | null
+          consent_note?: string | null
+          consent_status?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          owner_id?: string
+          position?: string
+          shirt?: number | null
+          team_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "players_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_path: string | null
@@ -101,6 +271,7 @@ export type Database = {
           onboarded: boolean
           role: string
           updated_at: string
+          username: string | null
         }
         ComputedFields: never
         Insert: {
@@ -112,6 +283,7 @@ export type Database = {
           onboarded?: boolean
           role?: string
           updated_at?: string
+          username?: string | null
         }
         Update: {
           avatar_path?: string | null
@@ -122,6 +294,7 @@ export type Database = {
           onboarded?: boolean
           role?: string
           updated_at?: string
+          username?: string | null
         }
         Relationships: []
       }

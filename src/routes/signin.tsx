@@ -7,6 +7,8 @@ import { Input, PrimaryButton, SecondaryButton } from "@/components/ip/primitive
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { getAccount } from "@/lib/profile.functions";
+import { signInWithUsername } from "@/lib/username-sign-in.functions";
+import { looksLikeEmail } from "@/lib/username";
 
 export const Route = createFileRoute("/signin")({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
@@ -31,7 +33,8 @@ function SignIn() {
   const navigate = useNavigate();
   const search = Route.useSearch();
   const account = useServerFn(getAccount);
-  const [email, setEmail] = useState("");
+  const usernameSignIn = useServerFn(signInWithUsername);
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,16 +62,39 @@ function SignIn() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-    if (signInError) {
-      setBusy(false);
-      const message = signInError.message.toLowerCase();
-      setError(
-        message.includes("confirm")
-          ? "This email hasn't been confirmed yet. Open the link we emailed you, then sign in."
-          : "That email and password don't match. Check the password and try again.",
-      );
-      return;
+    const typed = identifier.trim();
+    if (looksLikeEmail(typed)) {
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: typed,
+        password,
+      });
+      if (signInError) {
+        setBusy(false);
+        setError(
+          signInError.message.toLowerCase().includes("confirm")
+            ? "This email hasn't been confirmed yet. Open the link we emailed you, then sign in."
+            : "That email and password don't match. Check the password and try again.",
+        );
+        return;
+      }
+    } else {
+      try {
+        const result = await usernameSignIn({ data: { username: typed, password } });
+        if (!result.ok) {
+          setBusy(false);
+          setError("That username and password don't match. Check both and try again.");
+          return;
+        }
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: result.accessToken,
+          refresh_token: result.refreshToken,
+        });
+        if (sessionError) throw sessionError;
+      } catch {
+        setBusy(false);
+        setError("Sign-in didn't complete. Try again in a moment.");
+        return;
+      }
     }
     await land();
     setBusy(false);
@@ -118,15 +144,17 @@ function SignIn() {
       }
     >
       <form onSubmit={submit} className="flex flex-col gap-5">
-        <AuthField label="Email">
+        <AuthField label="Username">
           <Input
-            type="email"
-            value={email}
+            type="text"
+            value={identifier}
             required
-            autoComplete="email"
-            placeholder="you@club.com"
-            onChange={(e) => setEmail(e.target.value)}
-            aria-label="Email"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder="Your username"
+            onChange={(e) => setIdentifier(e.target.value)}
+            aria-label="Username"
             className="min-h-14"
           />
         </AuthField>

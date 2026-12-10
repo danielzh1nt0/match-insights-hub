@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/use-session";
+import { normalizeUsername } from "@/lib/username";
 
 export type MyProfile = {
   id: string;
   fullName: string;
+  username: string;
   role: string;
   clubName: string;
   avatarPath: string | null;
@@ -22,7 +24,7 @@ export function useMyProfile() {
     queryFn: async (): Promise<MyProfile> => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("id, full_name, role, club_name, avatar_path")
+        .select("id, full_name, username, role, club_name, avatar_path")
         .eq("id", userId!)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -38,6 +40,7 @@ export function useMyProfile() {
       return {
         id: userId!,
         fullName: data?.full_name ?? "",
+        username: data?.username ?? "",
         role: data?.role ?? "",
         clubName: data?.club_name ?? "",
         avatarPath: data?.avatar_path ?? null,
@@ -53,16 +56,28 @@ export function useUpdateProfile() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (patch: { fullName?: string; role?: string; clubName?: string }) => {
+    mutationFn: async (patch: {
+      fullName?: string;
+      username?: string;
+      role?: string;
+      clubName?: string;
+    }) => {
       if (!user) throw new Error("Not signed in");
       const row = {
         id: user.id,
         ...(patch.fullName !== undefined ? { full_name: patch.fullName.trim() } : {}),
+        ...(patch.username !== undefined
+          ? { username: normalizeUsername(patch.username) || null }
+          : {}),
         ...(patch.role !== undefined ? { role: patch.role.trim() } : {}),
         ...(patch.clubName !== undefined ? { club_name: patch.clubName.trim() } : {}),
       };
       const { error } = await supabase.from("profiles").upsert(row, { onConflict: "id" });
-      if (error) throw new Error(error.message);
+      if (error) {
+        // 23505 is the unique rule: someone else already has this username.
+        if (error.code === "23505") throw new Error("That username is taken. Try another.");
+        throw new Error(error.message);
+      }
       if (patch.fullName !== undefined) {
         await supabase.auth.updateUser({ data: { full_name: patch.fullName.trim() } });
       }

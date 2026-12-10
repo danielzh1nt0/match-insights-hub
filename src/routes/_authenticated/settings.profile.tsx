@@ -5,6 +5,7 @@ import { Card, PrimaryButton, SecondaryButton, GhostButton } from "@/components/
 import { Avatar } from "@/components/ip/avatar";
 import { useMyProfile, useRemoveAvatar, useUpdateProfile, useUploadAvatar } from "@/hooks/use-profile";
 import { useApp } from "@/store/app-store";
+import { isValidUsername, normalizeUsername } from "@/lib/username";
 
 const meta = {
   title: "Your profile — Ipanema",
@@ -37,6 +38,7 @@ function ProfileSettings() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [fullName, setFullName] = useState("");
+  const [username, setUsername] = useState("");
   const [role, setRole] = useState("");
   const [clubName, setClubName] = useState("");
   const [saved, setSaved] = useState(false);
@@ -45,6 +47,7 @@ function ProfileSettings() {
   useEffect(() => {
     if (!profile) return;
     setFullName(profile.fullName);
+    setUsername(profile.username);
     setRole(profile.role || "Head coach");
     setClubName(profile.clubName);
   }, [profile]);
@@ -52,6 +55,7 @@ function ProfileSettings() {
   const dirty =
     Boolean(profile) &&
     (fullName !== profile!.fullName ||
+      normalizeUsername(username) !== profile!.username ||
       (role || "") !== (profile!.role || "Head coach") ||
       clubName !== profile!.clubName);
 
@@ -67,8 +71,12 @@ function ProfileSettings() {
 
   async function onSave() {
     setError(null);
+    if (username.trim() !== "" && !isValidUsername(username)) {
+      setError("Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.");
+      return;
+    }
     try {
-      await update.mutateAsync({ fullName, role, clubName });
+      await update.mutateAsync({ fullName, username, role, clubName });
       setSaved(true);
       window.setTimeout(() => setSaved(false), 2200);
     } catch (e) {
@@ -123,6 +131,20 @@ function ProfileSettings() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder={isLoading ? "" : "Your name"}
+              className="tap mt-1 w-full border border-wire bg-surface-2 px-3 text-[14px] text-text outline-none focus:border-cream"
+            />
+
+            <label className="mt-4 block text-[11px] font-semibold uppercase tracking-wide text-text-faint" htmlFor="profile-username">
+              Username
+            </label>
+            <input
+              id="profile-username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoCapitalize="none"
+              spellCheck={false}
+              autoComplete="username"
+              placeholder="Used to sign in"
               className="tap mt-1 w-full border border-wire bg-surface-2 px-3 text-[14px] text-text outline-none focus:border-cream"
             />
 
