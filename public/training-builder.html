@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>[hidden]{display:none!important}</style>
+<script>try{var t=localStorage.getItem('ipanema-theme');if(t)document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
 <style>
 /* VOICE everyday work tool for a coach with five minutes before training
    IDEA the laminated session card plus the magnetic tactics board
@@ -53,6 +54,10 @@ button{cursor:pointer}
 .top{display:flex;align-items:center;gap:12px;padding:10px var(--gut);border-bottom:1px solid var(--hl)}
 .brand{font:italic 800 22px/1 var(--d);color:var(--br);letter-spacing:.02em}
 .top .sp{flex:1}
+.sect{display:flex;max-width:1440px;margin:0 auto;padding:0 var(--gut);border-bottom:1px solid var(--hl)}
+.sect a{min-height:46px;display:flex;align-items:center;padding:0 16px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sect a[aria-current]{color:var(--br);border-bottom-color:var(--acc)}
+.sect a:hover{color:var(--tx)}
 @media(max-width:480px){.top .meta{display:none}}
 .app{display:grid;grid-template-columns:minmax(0,1fr);max-width:1440px;margin:0 auto}
 @media(min-width:980px){.app{grid-template-columns:minmax(380px,460px) minmax(0,1fr);gap:0 24px;padding:0 var(--gut) 40px}.left{padding-top:18px}}
@@ -68,7 +73,7 @@ button{cursor:pointer}
 .pill{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;background:var(--s1);border:1px solid var(--hl);border-radius:10px;font-size:15px}
 .pill span{font-size:12px;font-weight:700;color:var(--faint)}
 .pill input{background:transparent;border:0;font-size:15px;padding:0;min-height:38px}
-.pill input[type=text]{width:7ch}
+.pill input[type=text]{width:19ch}
 .big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:16px;padding:12px 0;border-top:1px solid var(--hl);border-bottom:1px solid var(--hl)}
 .big b{font:italic 800 clamp(34px,6vw,46px)/1 var(--d);color:var(--br);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs{display:flex;gap:4px;margin:14px 0 10px;border-bottom:1px solid var(--hl)}
@@ -237,10 +242,11 @@ details.more summary{font-weight:700;color:var(--acc);min-height:40px;display:fl
 </defs></svg>
 
 <header class="top">
-  <span class="brand">IPANEMA</span><span class="meta">Training</span><span class="sp"></span>
+  <a class="brand" href="/library" style="text-decoration:none">IPANEMA</a><span class="sp"></span>
   <button class="btn sm" id="pdfTop">Download PDF</button><button class="btn sm ghost" id="sessBtn">Sessions</button>
 </header>
 
+<nav class="sect" aria-label="Sections"><a href="/library">Matches</a><a aria-current="page">Sessions</a></nav>
 <div class="app">
   <section class="left" aria-label="Session">
     <input class="title" id="sTitle" aria-label="Session name" maxlength="80">
@@ -259,7 +265,7 @@ details.more summary{font-weight:700;color:var(--acc);min-height:40px;display:fl
       <button role="tab" data-tab="sheet" aria-selected="false">Sheet</button>
     </div>
     <div id="tabBody"></div>
-    <p class="note">Sample session and squad — change anything. Sessions are kept in this browser for now.</p>
+    <p class="note">Sessions are kept on this device for now.</p>
   </section>
   <section class="ed" id="editor" aria-label="Drill editor"></section>
 </div>
@@ -393,15 +399,17 @@ D('sfk-333','3v3 + 3','Possession',15,'3v3+3','20×18 m','grid','',J(ANF,'Försv
 D('sfk-1v1c','1v1 försvar','Defending',15,'1v1','10×20 m','grid','',J('Korta steg','Kroppskontakt för att sedan vinna boll','Styr utåt, svag fot','Använd armarna för att styra/bromsa'),'',clone(LIB.find(l=>l.lib==='1v1d').items),'1v1 försvar duell'),
 D('sfk-88','8v8 matchspel','Game',30,'8v8 + MV','Smal halvplan','half','',J(FOR.slice(1,9),'Samarbeta med din medspelare','KTAGM:',KT),'',[G(34,0),P(34,2.5,'w'),Po(6,4),Po(6,28),Po(6,50),Po(62,4),Po(62,28),Po(62,50),P(16,22),P(52,22),P(26,30),P(42,30),P(30,40),P(38,40),P(20,44),P(48,44),P(20,12,'k'),P(30,10,'k'),P(38,10,'k'),P(48,12,'k'),P(26,20,'k'),P(42,20,'k'),P(14,30,'k'),P(54,30,'k'),Bl(27.4,30.6),A(26,30,17.4,23),A(52,22,44,10,'run')],'matchspel')];
 CLUB.forEach(d=>{d.club=1;d.int=d.int??LIBZ[d.lib]??CATZ[d.cat]??1});
-const SQ={P15A:[['MV',['Elias','Arvid']],['MB/YB',['Liam','Noah','Hugo','William','Lucas','Oscar']],['CMF',['Adam','Leo','Alexander','Theo','Vincent','Nils']],['FW/YFW',['Ludvig','Isak','Malte','Gustav','Albin','Viktor']]]};
-const ALIAS={};
+const T15='Sollentuna FK P15A',T14='Sollentuna FK P14';
+const SQ={[T15]:[['MV',['SF','WE*','DG*']],['MB/YB',['MAX','TA','DJ','LX','JS','IE','RL*','DA*','AYUB*','SAM*','ED*']],['CMF',['MS','AJ','LS','PK','TT','LL','SG','AO']],['FW/YFW',['CC','KH','JM','PW','JA','EM*','MAB*','RA*']]],
+ [T14]:[['MV',['SF','EH']],['MB/YB',['MAX','LG','TA','CZ','SOL','HK','FR']],['CMF',['MS','AJ','LS','WB','DJ']],['FW/YFW',['CC','PK','JM','PW','MÅ','KH']]]};
+const ALIAS={SAMVEL:'SAM',JANNING:'JA',SANDER:'SF',DAVID:'DG'};
 const TEMPLATES=[
 {name:'Possession and transitions',drills:[['rondo',12],['44',20],['43',25],['55',20]]},
 {name:'Finishing',drills:[['tag',8],['pattern',20],['21',15],['cross',15],['match',20]]},
 {name:'Defending as a unit',drills:[['lanes',10],['1v1d',12],['line',15],['press',20],['55',20]]}];
 
 /* ---------- state ---------- */
-const KEY='ipanema.training.v3',pad=n=>String(n).padStart(2,'0');
+const KEY='ipanema.training.v4',pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 function nextTue(){const d=new Date();d.setDate(d.getDate()+(((2-d.getDay()+7)%7)||7));return iso(d)}
@@ -412,14 +420,28 @@ function seed(){const squads={};for(const[t,g]of Object.entries(SQ))squads[t]=g.
  const grp=(t,cols)=>{const a={};cols.forEach(([,,l],i)=>ids(t,l).forEach(id=>a[id]=i));return{n:cols.length,j:0,cols:cols.map(([name,c])=>({name,c})),a}};
  const cl=(id,dur,g)=>{const d=inst(CLUB.find(x=>x.lib===id),dur);if(g)d.groups=g;return d};
  const mk=(o)=>Object.assign({id:uid(),start:'18:00',focus:'',md:'',moment:'',principle:'',weakness:'',behaviours:'',obj:{},groups:null,rehab:[]},o);
- const t=nextTue(),P15in=n=>ids('P15A',n);
- const a=mk({title:'Win it back fast',team:'P15A',date:t,focus:'Press together the moment we lose the ball',md:'MD-3',moment:'Transition to defence',principle:'Counter-press: win the ball back within 5 seconds of losing it',
+ const t=nextTue(),P15in=n=>ids(T15,n);
+ const a=mk({title:'Example – win it back fast',team:T15,date:t,focus:'Press together the moment we lose the ball',md:'MD-3',moment:'Transition to defence',principle:'Counter-press: win the ball back within 5 seconds of losing it',
   weakness:'Last match, 2 of the 3 goals we conceded came within 10 seconds of losing the ball in midfield. The nearest player backed off instead of pressing, the rest turned and ran, and the space between our lines opened up.',
   behaviours:'Nearest player presses the ball at once, curving the run to block the pass back\nSecond and third players close the nearest passing lines\nBack line steps up 5 m to keep the team compact\nNo win in 5 seconds: drop, get compact, protect the middle',
   obj:{tac:'React as one unit in the first 5 seconds after a loss',tec:'Tackle and block at speed; first pass forward after a win',phy:'Repeated high-intensity efforts in short bouts',men:'Hunger and talk: call “press” and “cover”'},
-  coming:[],rehab:[],
+  coming:P15in(['SF','WE','MAX','DJ','LX','JS','IE','RL','DA','MS','LS','PK','TT','LL','SG','AO','CC','KH','JM','PW','JA','EM','MAB']),rehab:P15in(['TA','AJ']),
   drills:[['rondo',12],['44',20],['43',25],['55',20]].map(([l,m])=>inst(LIB.find(x=>x.lib===l),m))});
- a.coming=squads.P15A.map(p=>p.id);a.rehab=[];return {sessions:[a],cur:a.id,squads,mine:[]}}
+ const d8=mk({ref:1,title:'Tisdagsträning – omställningar',team:T15,date:'2026-12-08',start:'19:00',focus:'Omställningar',behaviours:J('Bollförlust: närmsta pressar','Sortera man-man','Spelaren längst bort krymper ytan'),
+  coming:P15in(['SF','WE','MAX','DJ','LX','JS','IE','RL','DA','MS','LS','PK','TT','LL','SG','AO','CC','KH','JM','PW','JA','EM','MAB']),rehab:P15in(['TA','AJ']),
+  drills:[cl('sfk-akt',20),cl('sfk-44',20,grp(T15,[['Gul 1','y',['MAX','DJ','EM','LL']],['Gul 2','y',['RL','JS','SG','PK']],['Svart 1','k',['DA','LX','TT','LS']],['Svart 2','k',['IE','MS','MAB','AO']],['Joker A','b',['JM','JA']],['Joker B','b',['PW','CC','KH']]])),cl('sfk-43',30),
+   cl('sfk-kedje',20,grp(T15,[['Gul 1','y',['MAX','DJ','EM','LL','JM']],['Gul 2','y',['RL','JS','SG','PK','PW']],['Svart 1','k',['DA','LX','TT','LS','CC']],['Svart 2','k',['IE','MS','MAB','AO','JANNING']]]))]});
+ const n13=mk({ref:1,title:'Fredagsträning',team:T15,date:'2026-11-13',start:'16:30',
+  coming:P15in(['SF','DG','MAX','DJ','AYUB','SAM','JS','LX','ED','MS','LS','PK','TT','LL','SG','AO','JM','PW','JA','RA']),rehab:P15in(['TA','AJ','CC','KH']),
+  drills:[cl('sfk-kvadde',15),cl('sfk-1v1b',15),cl('sfk-22',15),cl('sfk-kedje',30,grp(T15,[['Gul 1','y',['JS','SAMVEL','MS','SG']],['Gul 2','y',['ED','AYUB','LS','PW','RA']],['Svart 1','k',['MAX','PK','LL','JA']],['Svart 2','k',['LX','DJ','TT','AO']]]))]});
+ const n11=mk({ref:1,title:'Onsdagsträning',team:T15,date:'2026-11-11',start:'19:00',
+  coming:P15in(['SF','DG','MAX','DJ','AYUB','SAM','JS','LX','MS','LS','PK','TT','LL','SG','AO','JM','PW','JA','RA']),rehab:P15in(['TA','AJ','CC','KH']),
+  drills:[cl('sfk-333',15,grp(T15,[['Gul','y',['MAX','JS','PK']],['Svart','k',['LX','DJ','AYUB']],['Joker','b',['SANDER','DAVID','TT']]])),cl('sfk-44',15,grp(T15,[['Gul','y',['AYUB','MS','RA','LL']],['Svart','k',['TT','LS','SAM']],['Joker','b',['PW','JM']]])),cl('sfk-1v1c',15),
+   cl('sfk-88',30,grp(T15,[['Svart','k',['JS','LX','DJ','LL','MS','SAM','PW','JA']],['Gul','y',['MAX','AYUB','PK','TT','LS','RA','AO','SG']]]))]});
+ n11.drills[1].name='4v4 + 2 (progression)';
+ const p14=mk({ref:1,title:'Onsdagsträning – försvarsspel',team:T14,date:'2026-07-29',start:'18:30',focus:'Försvarsspel',moment:'Defensive organisation',coming:squads[T14].map(p=>p.id),
+  drills:[cl('sfk-1v1',20),cl('sfk-63',20),cl('sfk-77',20),cl('sfk-11',30)]});
+ return {sessions:[a,d8,n13,n11,p14],cur:d8.id,squads,mine:[]}}
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.sessions)||!S.sessions.length)S=seed();
 const save=()=>{clearTimeout(save.t);save.t=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},200)};
